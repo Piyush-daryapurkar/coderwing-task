@@ -24,10 +24,11 @@ export const deleteEmployee = createAsyncThunk(
 );
 export const updateEmployee = createAsyncThunk(
   "employees/update",
-  async (data) => {
-    return await api.UpdateData(data);
+  async ({ id, data }) => {
+    return await api.UpdateData(id, data);
   }
 );
+
 
 const employeeSlice = createSlice({
   name: "employees",
@@ -47,6 +48,16 @@ const employeeSlice = createSlice({
           (emp) => emp.id !== action.payload
         );
       })
+        .addCase(updateEmployee.fulfilled, (state, action) => {
+        const index = state.list.findIndex(
+        (emp) => emp.id === action.payload.id
+        );
+      if (index !== -1) {
+        state.list[index] = action.payload;
+         }
+       });
+      
+      
   },
 });
 

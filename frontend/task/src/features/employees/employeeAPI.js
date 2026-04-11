@@ -11,12 +11,11 @@ export const AddData = async (user) => {
   const res = await axios.post(API, user)
   return res.data
 }
-
 export const DeleteData = async (id) => {
   await axios.delete(API + id + "/")
 }
 
-export const UpdateData = async (data) => {
-  const res = await axios.put(API + data.id + "/", data)
+export const UpdateData = async (id, data) => {
+  const res = await axios.patch(API + id + "/", data)
   return res.data
 }
